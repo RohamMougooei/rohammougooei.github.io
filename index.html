@@ -1,18 +1,794 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Roham Mougooei</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal academic website of Roham (Roy) Mougooei.">
+    <title>Roham Mougooei | Academic Website</title>
+
+    <style>
+        :root {
+            --text: #202124;
+            --muted: #667085;
+            --line: #e6e8eb;
+            --accent: #1f4f7a;
+            --accent-dark: #163a5c;
+            --bg: #ffffff;
+            --soft: #f7f8fa;
+            --max: 1080px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        .container {
+            width: min(92%, var(--max));
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255,255,255,0.95);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-inner {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #4b5563;
+            font-size: 0.94rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 86px 0 74px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.84rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 4.6rem);
+            line-height: 1.02;
+            letter-spacing: -0.055em;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #4b5563;
+            max-width: 760px;
+            margin-bottom: 24px;
+        }
+
+        .intro {
+            max-width: 760px;
+            color: #555f6d;
+            font-size: 1.02rem;
+        }
+
+        .contact-card {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            padding: 26px;
+            border-radius: 10px;
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+
+        .contact-card p {
+            font-size: 0.91rem;
+            color: #5d6673;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 9px 16px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .button.primary {
+            color: white;
+            background: var(--accent);
+        }
+
+        .button.primary:hover {
+            background: var(--accent-dark);
+            color: white;
+            text-decoration: none;
+        }
+
+        .button.secondary {
+            color: var(--accent);
+            background: white;
+        }
+
+        .button.secondary:hover {
+            background: var(--soft);
+            text-decoration: none;
+        }
+
+        /* Sections */
+        section {
+            padding: 76px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            letter-spacing: -0.025em;
+            margin-bottom: 34px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 42px;
+            height: 3px;
+            background: var(--accent);
+            margin-top: 12px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 36px;
+        }
+
+        .side-label {
+            color: var(--muted);
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .item {
+            margin-bottom: 34px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: baseline;
+        }
+
+        .item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 3px;
+        }
+
+        .item .institution {
+            color: #555f6d;
+            font-size: 0.95rem;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 0.86rem;
+            white-space: nowrap;
+        }
+
+        .item ul {
+            margin: 10px 0 0 19px;
+            color: #4f5966;
+        }
+
+        .item li {
+            margin-bottom: 6px;
+        }
+
+        .research-card {
+            padding: 24px 26px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .research-card h3 {
+            margin-bottom: 6px;
+        }
+
+        .research-card p {
+            color: #555f6d;
+            margin-top: 8px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .tag {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.84rem;
+            color: #505a67;
+        }
+
+        .education-item {
+            margin-bottom: 24px;
+        }
+
+        .education-item h3 {
+            margin-bottom: 3px;
+        }
+
+        .education-item p {
+            color: #5d6673;
+        }
+
+        .coursework {
+            color: #555f6d;
+        }
+
+        .coursework span {
+            display: inline-block;
+            margin-right: 7px;
+            margin-bottom: 8px;
+            padding: 4px 9px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            font-size: 0.86rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .skill-card h3 {
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #5d6673;
+            font-size: 0.94rem;
+        }
+
+        .simple-list {
+            list-style: none;
+        }
+
+        .simple-list li {
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
+            color: #555f6d;
+        }
+
+        .simple-list li:last-child {
+            border-bottom: none;
+        }
+
+        footer {
+            padding: 36px 0 50px;
+            color: var(--muted);
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 800px) {
+            .hero-grid,
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 62px 0 54px;
+            }
+
+            .contact-card {
+                max-width: 520px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .item-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .date {
+                white-space: normal;
+            }
+
+            .nav-inner {
+                align-items: flex-start;
+                padding: 13px 0;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 12px 18px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Roham Mougooei</h1>
+<nav>
+    <div class="container nav-inner">
+        <a class="brand" href="#top">Roham Mougooei</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
 
-    <h2>PhD Applicant | Economics, Management & Quantitative Research</h2>
+<main id="top">
 
-    <p>
-        Welcome to my personal website.
-    </p>
+    <header class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow">Academic Website</div>
+                <h1>Roham Mougooei</h1>
+                <p class="subtitle">
+                    Economics, Management & Quantitative Research
+                </p>
+                <p class="intro">
+                    M.Sc. in Business Administration, Sharif University of Technology.
+                    My research interests lie at the intersection of economics, management,
+                    quantitative methods, technology, and firm strategy.
+                </p>
+
+                <div class="buttons">
+                    <a class="button primary" href="Roham_Mougooei_CV.pdf" target="_blank">
+                        Download CV
+                    </a>
+                    <a class="button secondary" href="mailto:rohammougoui@gmail.com">
+                        Email me
+                    </a>
+                </div>
+            </div>
+
+            <aside class="contact-card">
+                <h3>Contact</h3>
+                <p><strong>Sharif University of Technology</strong><br>
+                Graduate School of Management & Economics</p>
+                <p>Tehran, Iran</p>
+                <p><a href="mailto:rohammougoui@gmail.com">rohammougoui@gmail.com</a></p>
+                <p><a href="mailto:roham_mougooei@gsme.sharif.edu">roham_mougooei@gsme.sharif.edu</a></p>
+            </aside>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+
+            <div class="two-column">
+                <div class="side-label">Profile</div>
+                <div>
+                    <p>
+                        I am a researcher with a background in business administration,
+                        economics, and quantitative methods. I am interested in empirical
+                        questions concerning firms, markets, technology, and strategic
+                        decision-making, with an emphasis on rigorous quantitative analysis.
+                    </p>
+
+                    <div class="tag-list">
+                        <span class="tag">Applied Microeconomics</span>
+                        <span class="tag">Industrial Organization</span>
+                        <span class="tag">Management</span>
+                        <span class="tag">Econometrics</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Reinforcement Learning</span>
+                        <span class="tag">Firm Strategy</span>
+                        <span class="tag">Algorithmic Pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research">
+        <div class="container">
+            <h2 class="section-title">Research</h2>
+
+            <div class="research-card">
+                <h3>Substitute or Complement: Ride-Hailing and Metro Transportation in Tehran</h3>
+                <p>
+                    M.Sc. thesis. Exploits the staggered opening of new metro stations as a
+                    source of identification and applies staggered difference-in-differences
+                    with spatial spillovers to 10M+ ride-hailing trips from TAPSI.
+                </p>
+                <p><strong>Adviser:</strong> Dr. S. Farshad Fatemi</p>
+            </div>
+
+            <div class="research-card">
+                <h3>Algorithmic Pricing and Market Dynamics</h3>
+                <p>
+                    Built a Q-learning reinforcement-learning model of algorithmic pricing
+                    to test whether competing pricing algorithms learn to avoid collusive outcomes.
+                </p>
+                <p><strong>Research Assistant to:</strong> Dr. Mehmet Ekmekci, Boston College</p>
+            </div>
+
+            <div class="research-card">
+                <h3>CEO Political Ideology and International Business Strategy</h3>
+                <p>
+                    Developing research questions on CEO political ideology and the
+                    international business strategies of multinational firms.
+                </p>
+                <p><strong>Research Assistant to:</strong> Dr. Misagh Tasavori, University of Essex</p>
+            </div>
+
+            <div class="research-card">
+                <h3>Machine Learning for Zombie Firm Detection</h3>
+                <p>
+                    Implementing machine-learning methods to detect publicly owned zombie
+                    firms using firms' accounts and missing values.
+                </p>
+                <p><strong>Research Collaborator with:</strong> Dr. Armando Rungi, Scuola IMT Alti Studi Lucca</p>
+            </div>
+
+            <div class="research-card">
+                <h3>COVID-19 and the Innovation Performance of Venture-Backed Firms</h3>
+                <p>
+                    Studying emergent effects of the pandemic shock on innovation outcomes
+                    of venture-capital-funded firms.
+                </p>
+                <p><strong>Research Assistant to:</strong> Dr. Mohammad Jahanbakht, Sharif University of Technology</p>
+            </div>
+
+            <div class="research-card">
+                <h3>Data Privacy, Data Valuation, and Online Self-Identity</h3>
+                <p>
+                    Meta-analysis of the empirical literature on data privacy, data valuation,
+                    and online self-identity.
+                </p>
+                <p><strong>Research Assistant to:</strong> Dr. Natalie Chisam, University of Washington</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+
+            <div class="two-column">
+                <div class="side-label">Degrees</div>
+                <div>
+                    <div class="education-item">
+                        <h3>M.Sc. in Business Administration</h3>
+                        <p>Graduate School of Management & Economics, Sharif University of Technology</p>
+                        <p>Tehran, Iran · Jan. 2023 – Sep. 2026</p>
+                    </div>
+
+                    <div class="education-item">
+                        <h3>B.Sc. in Civil Engineering</h3>
+                        <p>Sharif University of Technology</p>
+                        <p>Tehran, Iran · Sep. 2017 – Aug. 2022</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="two-column" style="margin-top: 44px;">
+                <div class="side-label">Selected Coursework</div>
+                <div class="coursework">
+                    <span>Computational Economics (Ph.D.)</span>
+                    <span>Applied Econometrics</span>
+                    <span>Econometrics I</span>
+                    <span>Microeconomics I</span>
+                    <span>Macroeconomics I</span>
+                    <span>Industrial Organization</span>
+                    <span>Market Design</span>
+                    <span>Game Theory</span>
+                    <span>Machine Learning</span>
+                    <span>Linear Algebra</span>
+                    <span>Statistics and Applications</span>
+                    <span>System Dynamics</span>
+                    <span>Neuroeconomics</span>
+                    <span>Marketing Research</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="teaching">
+        <div class="container">
+            <h2 class="section-title">Teaching</h2>
+
+            <div class="two-column">
+                <div class="side-label">Overview</div>
+                <div>
+                    <p style="margin-bottom: 24px;">
+                        Teaching assistant for 18 course sections at Sharif University of
+                        Technology, Graduate School of Management & Economics.
+                    </p>
+
+                    <div class="item">
+                        <h3>Ph.D. Level</h3>
+                        <ul>
+                            <li>Computational Economics — Dr. S. A. Madanizadeh, Spring 2025</li>
+                            <li>Quantitative Research Methods — Dr. M. Jahanbakht, Spring 2025</li>
+                        </ul>
+                    </div>
+
+                    <div class="item">
+                        <h3>Graduate Level</h3>
+                        <ul>
+                            <li>Marketing Research — Dr. S. Aslani, Fall 2024, Fall 2025</li>
+                            <li>Business Analytics — Dr. S. Aslani, Spring 2025</li>
+                            <li>Quantitative Analysis in Management — Dr. M. Jahanbakht, Spring 2025</li>
+                            <li>Management Economics — Dr. S. F. Fatemi, Spring 2025</li>
+                            <li>Operations Management — Dr. M. T. Isaai, Fall 2024, Spring 2025</li>
+                            <li>Managerial Decision Making — Dr. M. T. Isaai, Fall 2024</li>
+                            <li>Corporate Finance — Dr. Hajjizadeh Saffar, Spring 2024</li>
+                            <li>Corporate Finance — Dr. Eslami Bidgoli, Spring 2024</li>
+                            <li>Management Economics — Dr. Khanmirzaei, Spring 2024</li>
+                            <li>Entrepreneurship — Dr. M. M. Nayebi, Fall 2023</li>
+                            <li>Management Economics — Dr. A. Mahmoudzadeh, Fall 2023</li>
+                        </ul>
+                    </div>
+
+                    <div class="item">
+                        <h3>Undergraduate Level</h3>
+                        <ul>
+                            <li>Game Theory — Dr. M. H. Rahmati, Spring 2025</li>
+                            <li>Principles of Economics — Dr. S. A. Madanizadeh, Fall 2024</li>
+                            <li>Econometrics — Dr. N. Amanzadeh, Fall 2024</li>
+                        </ul>
+                    </div>
+
+                    <div class="item">
+                        <h3>Additional Teaching</h3>
+                        <ul>
+                            <li>Instructor, Game Theory Workshop, Sharif University of Technology, Feb. 2025</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming</h3>
+                    <p>Python, R, Stata, MATLAB, LaTeX</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Computing</h3>
+                    <p>High-performance computing (HPC), large-scale panel data management</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Modelling</h3>
+                    <p>Vensim (system dynamics), Excel, MS Office</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Additional Experience</h2>
+
+            <div class="item">
+                <div class="item-header">
+                    <div>
+                        <h3>Research Team Lead</h3>
+                        <div class="institution">Research Center of the Iranian Parliament, with Sharif GSME</div>
+                    </div>
+                    <div class="date">Sep. 2024 – Dec. 2024</div>
+                </div>
+                <ul>
+                    <li>System-dynamics modelling (Vensim) of national electricity and gas deficits: structure mapping, policy scenario design, and sensitivity analysis; results contributed to published policy papers.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div>
+                        <h3>Product Manager and Brand Manager, Ice-Cream Business Unit</h3>
+                        <div class="institution">Kalleh · Tehran, Iran</div>
+                    </div>
+                    <div class="date">Nov. 2024 – Apr. 2025</div>
+                </div>
+                <ul>
+                    <li>Managed branding and product-development strategy for the ice-cream category at a large FMCG firm.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div>
+                        <h3>Founder, Mathematics Instructor, and Academic Consultant</h3>
+                        <div class="institution">Independent Education Consultancy · Iran</div>
+                    </div>
+                    <div class="date">Sep. 2017 – Jun. 2021</div>
+                </div>
+                <ul>
+                    <li>Founded and led a student-run consultancy; designed and taught algebra and calculus curricula for national entrance-exam preparation and advised students on academic planning.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <div>
+                        <h3>Executive Assistant, Management Research Seminar Series</h3>
+                        <div class="institution">Sharif GSME</div>
+                    </div>
+                    <div class="date">Mar. 2025 – Present</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="honors">
+        <div class="container">
+            <h2 class="section-title">Honors & Languages</h2>
+
+            <div class="two-column">
+                <div class="side-label">Honors</div>
+                <div>
+                    <ul class="simple-list">
+                        <li>Top 0.1% of cohort, Iranian Nationwide University Entrance Exam (M.Sc.), 2022</li>
+                        <li>Top 0.1% of cohort, Iranian Nationwide University Entrance Exam (B.Sc.), 2017</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="two-column" style="margin-top: 40px;">
+                <div class="side-label">Languages</div>
+                <div>
+                    <p>Persian (native) · English (fluent, C2)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+
+            <div class="two-column">
+                <div class="side-label">Email</div>
+                <div>
+                    <p>
+                        <a href="mailto:rohammougoui@gmail.com">rohammougoui@gmail.com</a>
+                    </p>
+                    <p style="margin-top: 8px;">
+                        <a href="mailto:roham_mougooei@gsme.sharif.edu">
+                            roham_mougooei@gsme.sharif.edu
+                        </a>
+                    </p>
+
+                    <div class="buttons">
+                        <a class="button primary" href="Roham_Mougooei_CV.pdf" target="_blank">
+                            View CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Roham Mougooei · Last updated November 18, 2026
+    </div>
+</footer>
 
 </body>
 </html>
