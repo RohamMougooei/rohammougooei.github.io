@@ -54,12 +54,32 @@ h2:after{content:"";display:block;width:46px;height:3px;background:linear-gradie
 footer{background:var(--navy);color:#b9c8d7;padding:36px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem}
 @media(max-width:850px){.hero-grid,.about-grid,.research-grid,.two{grid-template-columns:1fr}.photo-wrap{justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}.skillgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:9px 15px}.hero{padding:55px 0}.photo{width:230px;height:285px}h1{font-size:3.35rem}.stats,.skillgrid{grid-template-columns:1fr}.thead{flex-direction:column;gap:2px}.date{white-space:normal}}
+
+/* Standardized tests */
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.test-card{background:linear-gradient(145deg,#102a43,#173f60);border-radius:18px;padding:28px;color:white;
+box-shadow:0 12px 34px rgba(16,42,67,.14);position:relative;overflow:hidden}
+.test-card:after{content:"";position:absolute;width:150px;height:150px;border:2px solid rgba(125,225,231,.18);
+border-radius:50%;right:-65px;top:-65px}
+.test-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.test-name{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight:850;color:#7de1e7}
+.test-score{font-size:2.35rem;line-height:1;font-weight:850;color:white;margin-top:8px}
+.test-score span{font-size:.86rem;color:#b9c8d7;font-weight:600}
+.score-bar{height:7px;background:rgba(255,255,255,.14);border-radius:99px;margin:20px 0 18px;overflow:hidden}
+.score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#16a3b7,#7de1e7)}
+.test-details{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.test-detail{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:10px 12px}
+.test-detail span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#aebfce}
+.test-detail strong{display:block;margin-top:2px;font-size:1rem;color:white}
+.test-note{margin-top:15px;font-size:.77rem;color:#b9c8d7}
+@media(max-width:850px){.test-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <nav><div class="container nav">
 <a class="brand" href="#top">ROHAM <span>MOUGOOEI</span></a>
-<ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#tests">Tests</a></li><li><a href="#experience">Experience</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="container hero-grid"><div>
@@ -88,6 +108,49 @@ footer{background:var(--navy);color:#b9c8d7;padding:36px 0}.foot{display:flex;ju
 <section id="education"><div class="container"><div class="section-head"><div><div class="section-kicker">Academic background</div><h2>Education</h2></div></div>
 <div class="timeline"><div class="titem"><div class="thead"><h3>M.Sc. in Business Administration</h3><div class="date">Jan. 2023 – Sep. 2026</div></div><div class="org">Sharif University of Technology · Graduate School of Management & Economics</div><p>Tehran, Iran</p></div>
 <div class="titem"><div class="thead"><h3>B.Sc. in Civil Engineering</h3><div class="date">Sep. 2017 – Aug. 2022</div></div><div class="org">Sharif University of Technology</div><p>Tehran, Iran</p></div></div></div></section>
+
+
+<section id="tests">
+<div class="container">
+<div class="section-head">
+<div><div class="section-kicker">Standardized tests</div><h2>Test Scores</h2></div>
+</div>
+
+<div class="test-grid">
+<div class="test-card">
+<div class="test-top">
+<div>
+<div class="test-name">TOEFL</div>
+<div class="test-score">110 <span>/ 120</span></div>
+</div>
+</div>
+<div class="score-bar"><div class="score-fill" style="width:91.7%"></div></div>
+<div class="test-details">
+<div class="test-detail"><span>Reading</span><strong>6</strong></div>
+<div class="test-detail"><span>Listening</span><strong>6</strong></div>
+<div class="test-detail"><span>Speaking</span><strong>5</strong></div>
+<div class="test-detail"><span>Writing</span><strong>5.5</strong></div>
+</div>
+<div class="test-note">Overall score: 110 / 120 · 5.5</div>
+</div>
+
+<div class="test-card">
+<div class="test-top">
+<div>
+<div class="test-name">GRE General Test</div>
+<div class="test-score">327 <span>total</span></div>
+</div>
+</div>
+<div class="score-bar"><div class="score-fill" style="width:94%"></div></div>
+<div class="test-details">
+<div class="test-detail"><span>Quantitative</span><strong>170 / 170</strong></div>
+<div class="test-detail"><span>Verbal</span><strong>157 / 170</strong></div>
+</div>
+<div class="test-note">Quantitative percentile: 100th · Verbal score: 157</div>
+</div>
+</div>
+</div>
+</section>
 
 <section id="experience"><div class="container"><div class="section-head"><div><div class="section-kicker">Research & professional</div><h2>Experience</h2></div></div>
 <div class="timeline">
