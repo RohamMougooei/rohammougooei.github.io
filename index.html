@@ -1,2386 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-content="Personal academic website of Roham Mougooei. Researcher in economics, management, and quantitative methods.">
-
+<meta name="description" content="Personal academic website of Roham Mougooei.">
 <title>Roham Mougooei | Academic Website</title>
-
 <style>
-
-/* =========================================================
-   GLOBAL
-========================================================= */
-
-:root {
-    --navy: #102a43;
-    --blue: #1769aa;
-    --cyan: #16a3b7;
-    --gold: #d99b32;
-
-    --ink: #182230;
-    --muted: #64748b;
-
-    --bg: #f5f8fc;
-    --white: #ffffff;
-    --line: #dfe7f0;
-
-    --max: 1120px;
-
-    --shadow:
-        0 14px 40px rgba(16, 42, 67, 0.10);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
-
-    color: var(--ink);
-    background: var(--bg);
-
-    line-height: 1.72;
-}
-
-a {
-    color: var(--blue);
-    text-decoration: none;
-}
-
-a:hover {
-    color: var(--cyan);
-}
-
-.container {
-    width: min(92%, var(--max));
-    margin: auto;
-}
-
-
-/* =========================================================
-   NAVIGATION
-========================================================= */
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-
-    background: rgba(255, 255, 255, 0.93);
-
-    backdrop-filter: blur(12px);
-
-    border-bottom: 1px solid var(--line);
-}
-
-.nav {
-    min-height: 68px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 24px;
-}
-
-.brand {
-    font-weight: 800;
-    color: var(--navy);
-
-    letter-spacing: -0.03em;
-}
-
-.brand span {
-    color: var(--cyan);
-}
-
-.navlinks {
-    display: flex;
-    list-style: none;
-
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-.navlinks a {
-    font-size: 0.90rem;
-
-    color: #526174;
-
-    font-weight: 600;
-}
-
-.navlinks a:hover {
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    padding: 78px 0 70px;
-
-    background:
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(22, 163, 183, 0.18),
-            transparent 28%
-        ),
-        linear-gradient(
-            135deg,
-            #eef6fb 0%,
-            #ffffff 55%,
-            #f8f4ec 100%
-        );
-
-    border-bottom: 1px solid var(--line);
-}
-
-.hero-grid {
-    display: grid;
-
-    grid-template-columns: 1.4fr 0.6fr;
-
-    gap: 55px;
-
-    align-items: center;
-}
-
-
-/* Small label */
-
-.kicker {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    color: var(--blue);
-
-    font-weight: 800;
-
-    font-size: 0.78rem;
-
-    letter-spacing: 0.14em;
-
-    text-transform: uppercase;
-
-    margin-bottom: 18px;
-}
-
-.kicker:before {
-    content: "";
-
-    width: 28px;
-    height: 3px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--cyan),
-            var(--gold)
-        );
-
-    border-radius: 10px;
-}
-
-
-/* Name */
-
-h1 {
-    font-size: clamp(3rem, 8vw, 5.5rem);
-
-    line-height: 0.95;
-
-    letter-spacing: -0.065em;
-
-    color: var(--navy);
-
-    margin-bottom: 18px;
-}
-
-
-/* Main subtitle */
-
-.subtitle {
-    font-size: 1.35rem;
-
-    font-weight: 650;
-
-    color: #36516b;
-
-    margin-bottom: 20px;
-}
-
-
-/* Description */
-
-.lead {
-    font-size: 1.03rem;
-
-    color: #56677a;
-
-    max-width: 760px;
-}
-
-
-/* Buttons */
-
-.buttons {
-    display: flex;
-
-    gap: 12px;
-
-    flex-wrap: wrap;
-
-    margin-top: 28px;
-}
-
-.btn {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 10px 17px;
-
-    border-radius: 8px;
-
-    font-weight: 750;
-
-    font-size: 0.90rem;
-
-    border: 1px solid transparent;
-
-    transition: 0.18s;
-}
-
-.btn-primary {
-    background: var(--navy);
-
-    color: white;
-
-    box-shadow:
-        0 7px 18px rgba(16, 42, 67, 0.18);
-}
-
-.btn-primary:hover {
-    background: var(--blue);
-
-    color: white;
-
-    transform: translateY(-1px);
-}
-
-.btn-light {
-    background: white;
-
-    color: var(--navy);
-
-    border-color: var(--line);
-}
-
-.btn-light:hover {
-    border-color: var(--cyan);
-
-    color: var(--blue);
-}
-
-
-/* =========================================================
-   PROFILE PHOTO
-========================================================= */
-
-.photo-wrap {
-    position: relative;
-
-    justify-self: end;
-
-    width: 300px;
-}
-
-.photo-wrap:before {
-    content: "";
-
-    position: absolute;
-
-    inset: -12px 12px 12px -12px;
-
-    border: 2px solid var(--cyan);
-
-    border-radius: 24px;
-
-    z-index: 0;
-}
-
-.photo {
-    position: relative;
-
-    width: 270px;
-
-    height: 315px;
-
-    object-fit: cover;
-
-    /*
-       The image is positioned slightly upward
-       so the face is the visual focus.
-    */
-    object-position: center 32%;
-
-    border-radius: 22px;
-
-    display: block;
-
-    box-shadow:
-        0 18px 45px rgba(16, 42, 67, 0.15);
-
-    z-index: 1;
-}
-
-.photo-badge {
-    position: absolute;
-
-    right: 0;
-
-    bottom: 18px;
-
-    z-index: 2;
-
-    background: rgba(255, 255, 255, 0.96);
-
-    padding: 9px 13px;
-
-    border-radius: 9px;
-
-    box-shadow:
-        0 8px 25px rgba(16, 42, 67, 0.12);
-
-    font-size: 0.72rem;
-
-    font-weight: 800;
-
-    color: var(--navy);
-}
-
-
-/* =========================================================
-   SECTIONS
-========================================================= */
-
-section {
-    padding: 76px 0;
-
-    border-bottom: 1px solid var(--line);
-}
-
-section:nth-of-type(even) {
-    background: white;
-}
-
-.section-head {
-    display: flex;
-
-    align-items: end;
-
-    justify-content: space-between;
-
-    gap: 20px;
-
-    margin-bottom: 34px;
-}
-
-.section-kicker {
-    font-size: 0.76rem;
-
-    font-weight: 850;
-
-    letter-spacing: 0.13em;
-
-    text-transform: uppercase;
-
-    color: var(--cyan);
-}
-
-h2 {
-    font-size: 2rem;
-
-    letter-spacing: -0.04em;
-
-    color: var(--navy);
-
-    margin-top: 5px;
-}
-
-h2:after {
-    content: "";
-
-    display: block;
-
-    width: 46px;
-
-    height: 3px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--cyan),
-            var(--gold)
-        );
-
-    margin-top: 12px;
-
-    border-radius: 4px;
-}
-
-
-/* =========================================================
-   ABOUT
-========================================================= */
-
-.about-grid {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 34px;
-}
-
-.panel {
-    background: white;
-
-    border: 1px solid var(--line);
-
-    border-radius: 16px;
-
-    padding: 30px;
-
-    box-shadow:
-        0 8px 28px rgba(16, 42, 67, 0.05);
-}
-
-.panel p {
-    color: #526174;
-}
-
-
-/* Interest pills */
-
-.interests {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 9px;
-
-    margin-top: 22px;
-}
-
-.pill {
-    padding: 7px 12px;
-
-    border-radius: 999px;
-
-    background: #eaf7f8;
-
-    color: #126979;
-
-    border: 1px solid #ccebee;
-
-    font-size: 0.82rem;
-
-    font-weight: 700;
-}
-
-
-/* Statistics */
-
-.stats {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 14px;
-
-    margin-top: 22px;
-}
-
-.stat {
-    background: var(--navy);
-
-    color: white;
-
-    border-radius: 14px;
-
-    padding: 20px;
-}
-
-.stat strong {
-    display: block;
-
-    font-size: 1.55rem;
-
-    color: #7de1e7;
-
-    line-height: 1.1;
-}
-
-.stat span {
-    display: block;
-
-    margin-top: 6px;
-
-    font-size: 0.76rem;
-
-    color: #d9e6f0;
-}
-
-
-/* =========================================================
-   RESEARCH
-========================================================= */
-
-.research-grid {
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 18px;
-}
-
-.card {
-    background: white;
-
-    border: 1px solid var(--line);
-
-    border-radius: 16px;
-
-    padding: 25px;
-
-    position: relative;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 8px 28px rgba(16, 42, 67, 0.045);
-
-    transition: 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-
-    box-shadow: var(--shadow);
-
-    border-color: #c7d9e9;
-}
-
-.card:before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-
-    top: 0;
-
-    width: 100%;
-
-    height: 4px;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--cyan),
-            var(--blue),
-            var(--gold)
-        );
-}
-
-.card-label {
-    font-size: 0.72rem;
-
-    font-weight: 850;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.1em;
-
-    color: var(--blue);
-}
-
-.card h3 {
-    color: var(--navy);
-
-    font-size: 1.08rem;
-
-    line-height: 1.35;
-
-    margin: 9px 0 10px;
-}
-
-.card p {
-    color: #5b6979;
-
-    font-size: 0.92rem;
-}
-
-.meta {
-    margin-top: 14px;
-
-    font-size: 0.78rem;
-
-    color: #7a8795;
-
-    font-weight: 650;
-}
-
-
-/* =========================================================
-   TIMELINE
-========================================================= */
-
-.timeline {
-    position: relative;
-
-    margin-left: 10px;
-
-    padding-left: 31px;
-}
-
-.timeline:before {
-    content: "";
-
-    position: absolute;
-
-    left: 5px;
-
-    top: 4px;
-
-    bottom: 4px;
-
-    width: 2px;
-
-    background: #d9e5ef;
-}
-
-.titem {
-    position: relative;
-
-    margin-bottom: 31px;
-}
-
-.titem:last-child {
-    margin-bottom: 0;
-}
-
-.titem:before {
-    content: "";
-
-    position: absolute;
-
-    left: -32px;
-
-    top: 7px;
-
-    width: 11px;
-
-    height: 11px;
-
-    border-radius: 50%;
-
-    background: var(--cyan);
-
-    border: 3px solid var(--bg);
-
-    box-shadow:
-        0 0 0 2px var(--cyan);
-}
-
-.thead {
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-.titem h3 {
-    color: var(--navy);
-
-    font-size: 1rem;
-}
-
-.date {
-    color: var(--muted);
-
-    font-size: 0.8rem;
-
-    white-space: nowrap;
-}
-
-.org {
-    color: var(--blue);
-
-    font-size: 0.9rem;
-
-    font-weight: 650;
-}
-
-.titem p,
-.titem li {
-    color: #5b6979;
-
-    font-size: 0.9rem;
-}
-
-.titem ul {
-    margin: 8px 0 0 19px;
-}
-
-
-/* =========================================================
-   STANDARDIZED TESTS
-========================================================= */
-
-.test-grid {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 20px;
-}
-
-.test-card {
-    background:
-        linear-gradient(
-            145deg,
-            #102a43,
-            #173f60
-        );
-
-    border-radius: 18px;
-
-    padding: 28px;
-
-    color: white;
-
-    box-shadow:
-        0 12px 34px rgba(16, 42, 67, 0.14);
-
-    position: relative;
-
-    overflow: hidden;
-}
-
-.test-card:after {
-    content: "";
-
-    position: absolute;
-
-    width: 150px;
-
-    height: 150px;
-
-    border: 2px solid rgba(125, 225, 231, 0.18);
-
-    border-radius: 50%;
-
-    right: -65px;
-
-    top: -65px;
-}
-
-.test-top {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: flex-start;
-
-    gap: 15px;
-}
-
-.test-name {
-    font-size: 0.76rem;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.13em;
-
-    font-weight: 850;
-
-    color: #7de1e7;
-}
-
-.test-score {
-    font-size: 2.35rem;
-
-    line-height: 1;
-
-    font-weight: 850;
-
-    color: white;
-
-    margin-top: 8px;
-}
-
-.test-score span {
-    font-size: 0.86rem;
-
-    color: #b9c8d7;
-
-    font-weight: 600;
-}
-
-.score-bar {
-    height: 7px;
-
-    background: rgba(255, 255, 255, 0.14);
-
-    border-radius: 99px;
-
-    margin: 20px 0 18px;
-
-    overflow: hidden;
-}
-
-.score-fill {
-    height: 100%;
-
-    border-radius: 99px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #16a3b7,
-            #7de1e7
-        );
-}
-
-.test-details {
-    display: grid;
-
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: 9px;
-}
-
-.test-detail {
-    background: rgba(255, 255, 255, 0.08);
-
-    border: 1px solid rgba(255, 255, 255, 0.10);
-
-    border-radius: 9px;
-
-    padding: 10px 12px;
-}
-
-.test-detail span {
-    display: block;
-
-    font-size: 0.68rem;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.08em;
-
-    color: #aebfce;
-}
-
-.test-detail strong {
-    display: block;
-
-    margin-top: 2px;
-
-    font-size: 1rem;
-
-    color: white;
-}
-
-.test-note {
-    margin-top: 15px;
-
-    font-size: 0.77rem;
-
-    color: #b9c8d7;
-}
-
-
-/* =========================================================
-   TWO-COLUMN SECTIONS
-========================================================= */
-
-.two {
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 34px;
-}
-
-.mini h3 {
-    color: var(--navy);
-
-    margin-bottom: 10px;
-}
-
-.mini p {
-    color: #5b6979;
-}
-
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-.skillgrid {
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 17px;
-}
-
-.skill {
-    background: white;
-
-    border: 1px solid var(--line);
-
-    border-radius: 14px;
-
-    padding: 23px;
-}
-
-.skill h3 {
-    color: var(--navy);
-
-    font-size: 0.95rem;
-}
-
-.skill p {
-    color: #607083;
-
-    font-size: 0.9rem;
-
-    margin-top: 6px;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    background: var(--navy);
-
-    color: #b9c8d7;
-
-    padding: 36px 0;
-}
-
-.foot {
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 20px;
-
-    flex-wrap: wrap;
-
-    font-size: 0.82rem;
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 850px) {
-
-    .hero-grid,
-    .about-grid,
-    .research-grid,
-    .two,
-    .test-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .photo-wrap {
-        justify-self: start;
-    }
-
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .skillgrid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 620px) {
-
-    .nav {
-        align-items: flex-start;
-
-        padding: 14px 0;
-
-        flex-direction: column;
-    }
-
-    .navlinks {
-        gap: 9px 15px;
-    }
-
-    .hero {
-        padding: 55px 0;
-    }
-
-    .photo {
-        width: 230px;
-
-        height: 285px;
-    }
-
-    h1 {
-        font-size: 3.35rem;
-    }
-
-    .stats,
-    .skillgrid {
-        grid-template-columns: 1fr;
-    }
-
-    .thead {
-        flex-direction: column;
-
-        gap: 2px;
-    }
-
-    .date {
-        white-space: normal;
-    }
-}
+:root{
+  --navy:#102a43;--blue:#1769aa;--cyan:#16a3b7;--gold:#d99b32;
+  --ink:#182230;--muted:#64748b;--bg:#f5f8fc;--white:#fff;--line:#dfe7f0;
+  --max:1120px;--shadow:0 14px 40px rgba(16,42,67,.10)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.72}
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--cyan)}
+.container{width:min(92%,var(--max));margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:800;color:var(--navy);letter-spacing:-.03em}.brand span{color:var(--cyan)}
+.navlinks{display:flex;list-style:none;gap:22px;flex-wrap:wrap}.navlinks a{font-size:.9rem;color:#526174;font-weight:600}
+.hero{padding:78px 0 70px;background:radial-gradient(circle at 85% 20%,rgba(22,163,183,.18),transparent 28%),linear-gradient(135deg,#eef6fb 0%,#fff 55%,#f8f4ec 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:65px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.kicker:before{content:"";width:28px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:10px}
+h1{font-size:clamp(3rem,8vw,5.5rem);line-height:.95;letter-spacing:-.065em;color:var(--navy);margin-bottom:18px}
+.subtitle{font-size:1.35rem;font-weight:650;color:#36516b;margin-bottom:20px}.lead{font-size:1.03rem;color:#56677a;max-width:760px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:8px;font-weight:750;font-size:.9rem;border:1px solid transparent;transition:.18s}
+.btn-primary{background:var(--navy);color:white;box-shadow:0 7px 18px rgba(16,42,67,.18)}.btn-primary:hover{background:var(--blue);color:white;transform:translateY(-1px)}
+.btn-light{background:white;color:var(--navy);border-color:var(--line)}.btn-light:hover{border-color:var(--cyan);color:var(--blue)}
+.photo-wrap{position:relative;justify-self:end}.photo-wrap:before{content:"";position:absolute;inset:-15px 15px 15px -15px;border:3px solid var(--cyan);border-radius:28px;z-index:0}
+.photo{position:relative;width:285px;height:350px;object-fit:cover;object-position:center 43%;border-radius:24px;display:block;box-shadow:var(--shadow);z-index:1}
+.photo-badge{position:absolute;right:-18px;bottom:22px;z-index:2;background:white;padding:12px 15px;border-radius:12px;box-shadow:var(--shadow);font-size:.78rem;font-weight:800;color:var(--navy)}
+section{padding:76px 0;border-bottom:1px solid var(--line)}section:nth-of-type(even){background:white}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.section-kicker{font-size:.76rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
+h2{font-size:2rem;letter-spacing:-.04em;color:var(--navy);margin-top:5px}
+h2:after{content:"";display:block;width:46px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold));margin-top:12px;border-radius:4px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 8px 28px rgba(16,42,67,.05)}
+.panel p{color:#526174}.interests{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.pill{padding:7px 12px;border-radius:999px;background:#eaf7f8;color:#126979;border:1px solid #ccebee;font-size:.82rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.stat{background:var(--navy);color:white;border-radius:14px;padding:20px}
+.stat strong{display:block;font-size:1.55rem;color:#7de1e7;line-height:1.1}.stat span{display:block;margin-top:6px;font-size:.76rem;color:#d9e6f0}
+.research-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:25px;position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(16,42,67,.045);transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d9e9}.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--gold))}
+.card-label{font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}.card h3{color:var(--navy);font-size:1.08rem;line-height:1.35;margin:9px 0 10px}.card p{color:#5b6979;font-size:.92rem}.meta{margin-top:14px;font-size:.78rem;color:#7a8795;font-weight:650}
+.timeline{position:relative;margin-left:10px;padding-left:31px}.timeline:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:#d9e5ef}
+.titem{position:relative;margin-bottom:31px}.titem:last-child{margin-bottom:0}.titem:before{content:"";position:absolute;left:-32px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--cyan);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--cyan)}
+.thead{display:flex;justify-content:space-between;gap:20px}.titem h3{color:var(--navy);font-size:1rem}.date{color:var(--muted);font-size:.8rem;white-space:nowrap}.org{color:var(--blue);font-size:.9rem;font-weight:650}.titem p,.titem li{color:#5b6979;font-size:.9rem}.titem ul{margin:8px 0 0 19px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}.mini h3{color:var(--navy);margin-bottom:10px}.mini p{color:#5b6979}
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.skill{background:white;border:1px solid var(--line);border-radius:14px;padding:23px}.skill h3{color:var(--navy);font-size:.95rem}.skill p{color:#607083;font-size:.9rem;margin-top:6px}
+footer{background:var(--navy);color:#b9c8d7;padding:36px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem}
+@media(max-width:850px){.hero-grid,.about-grid,.research-grid,.two{grid-template-columns:1fr}.photo-wrap{justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}.skillgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{gap:9px 15px}.hero{padding:55px 0}.photo{width:230px;height:285px}h1{font-size:3.35rem}.stats,.skillgrid{grid-template-columns:1fr}.thead{flex-direction:column;gap:2px}.date{white-space:normal}}
+
+/* Standardized tests */
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.test-card{background:linear-gradient(145deg,#102a43,#173f60);border-radius:18px;padding:28px;color:white;
+box-shadow:0 12px 34px rgba(16,42,67,.14);position:relative;overflow:hidden}
+.test-card:after{content:"";position:absolute;width:150px;height:150px;border:2px solid rgba(125,225,231,.18);
+border-radius:50%;right:-65px;top:-65px}
+.test-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.test-name{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;font-weight:850;color:#7de1e7}
+.test-score{font-size:2.35rem;line-height:1;font-weight:850;color:white;margin-top:8px}
+.test-score span{font-size:.86rem;color:#b9c8d7;font-weight:600}
+.score-bar{height:7px;background:rgba(255,255,255,.14);border-radius:99px;margin:20px 0 18px;overflow:hidden}
+.score-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#16a3b7,#7de1e7)}
+.test-details{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.test-detail{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:10px 12px}
+.test-detail span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#aebfce}
+.test-detail strong{display:block;margin-top:2px;font-size:1rem;color:white}
+.test-note{margin-top:15px;font-size:.77rem;color:#b9c8d7}
+@media(max-width:850px){.test-grid{grid-template-columns:1fr}}
+
+
+/* Detailed TA portfolio */
+.ta-intro{max-width:850px;color:#5b6979;margin-bottom:28px}
+.ta-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
+.ta-stat{background:linear-gradient(145deg,#102a43,#173f60);color:white;border-radius:14px;padding:20px}
+.ta-stat strong{display:block;color:#7de1e7;font-size:1.55rem;line-height:1.1}
+.ta-stat span{display:block;color:#d9e6f0;font-size:.78rem;margin-top:6px}
+.ta-group{margin-top:34px}
+.ta-group-title{display:flex;align-items:baseline;gap:12px;margin-bottom:15px}
+.ta-group-title h3{color:var(--navy);font-size:1.25rem}
+.ta-group-title span{color:var(--muted);font-size:.78rem;font-weight:650}
+.ta-item{background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.18s}
+.ta-item:hover{border-color:#c8d9e8;box-shadow:0 8px 26px rgba(16,42,67,.06)}
+.ta-item summary{list-style:none;cursor:pointer;padding:18px 21px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.ta-item summary::-webkit-details-marker{display:none}
+.ta-item summary:after{content:"+";display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#eaf7f8;color:#126979;font-size:1.1rem;font-weight:700}
+.ta-item[open] summary:after{content:"−";background:#102a43;color:white}
+.ta-course{color:var(--navy);font-weight:800;line-height:1.35}
+.ta-meta{color:var(--muted);font-size:.78rem;margin-top:4px}
+.ta-meta strong{color:var(--blue)}
+.ta-content{padding:0 21px 21px;border-top:1px solid #edf1f5;color:#5b6979;font-size:.9rem}
+.ta-content p{margin-top:17px}
+.ta-content strong{color:var(--navy)}
+.ta-class{display:inline-block;margin-top:15px;padding:6px 10px;border-radius:7px;background:#f1f5f9;color:#526174;font-size:.74rem;font-weight:700}
+@media(max-width:700px){.ta-summary{grid-template-columns:1fr}.ta-item summary{padding:16px}.ta-content{padding:0 16px 18px}}
 
 </style>
 </head>
-
-
 <body>
-
-
-<!-- ======================================================
-     NAVIGATION
-====================================================== -->
-
-<nav>
-
-<div class="container nav">
-
-<a class="brand" href="#top">
-ROHAM <span>MOUGOOEI</span>
-</a>
-
-<ul class="navlinks">
-
-<li><a href="#about">About</a></li>
-
-<li><a href="#research">Research</a></li>
-
-<li><a href="#education">Education</a></li>
-
-<li><a href="#tests">Tests</a></li>
-
-<li><a href="#experience">Experience</a></li>
-
-<li><a href="#teaching">Teaching</a></li>
-
-<li><a href="#skills">Skills</a></li>
-
-<li><a href="#contact">Contact</a></li>
-
-</ul>
-
-</div>
-
-</nav>
-
-
-
-<!-- ======================================================
-     HERO
-====================================================== -->
-
-<header class="hero" id="top">
-
-<div class="container hero-grid">
-
-
-<div>
-
-<div class="kicker">
-Academic Website
-</div>
-
-
-<h1>
-Roham<br>
-Mougooei
-</h1>
-
-
-<p class="subtitle">
-Economics · Management · Quantitative Research
-</p>
-
-
-<p class="lead">
-Researcher with a background in business administration,
-economics, and quantitative methods, interested in firms,
-markets, technology, and strategic decision-making.
-</p>
-
-
-<div class="buttons">
-
-<a class="btn btn-primary"
-href="Roham_Mougooei_CV.pdf"
-target="_blank">
-↗ View CV
-</a>
-
-<a class="btn btn-light"
-href="mailto:rohammougoui@gmail.com">
-✉ Contact
-</a>
-
-</div>
-
-</div>
-
-
-
-<div class="photo-wrap">
-
-<img
-class="photo"
-src="profile.jpg"
-alt="Roham Mougooei">
-
-<div class="photo-badge">
-Sharif University of Technology
-</div>
-
-</div>
-
-
-</div>
-
-</header>
-
-
-
-<!-- ======================================================
-     ABOUT
-====================================================== -->
-
-<section id="about">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Profile
-</div>
-
-<h2>
-About me
-</h2>
-
-</div>
-
-</div>
-
-
-
-<div class="about-grid">
-
-
-<div class="panel">
-
-<p>
-I am interested in empirical questions concerning firms,
-markets, technology, and strategy, with an emphasis on
-rigorous quantitative analysis. My work draws on
-econometrics, causal inference, machine learning,
-and computational methods.
-</p>
-
-
-<div class="interests">
-
-<span class="pill">
-Applied Microeconomics
-</span>
-
-<span class="pill">
-Industrial Organization
-</span>
-
-<span class="pill">
-Econometrics
-</span>
-
-<span class="pill">
-Management
-</span>
-
-<span class="pill">
-Machine Learning
-</span>
-
-<span class="pill">
-Reinforcement Learning
-</span>
-
-<span class="pill">
-Algorithmic Pricing
-</span>
-
-<span class="pill">
-Firm Strategy
-</span>
-
-</div>
-
-</div>
-
-
-
-<div class="panel">
-
-<div class="mini">
-
-<h3>
-Current research profile
-</h3>
-
-<p>
-My research experience spans international business,
-algorithmic pricing, venture-backed innovation,
-zombie-firm detection, data privacy, and transportation
-markets.
-</p>
-
-</div>
-
-
-<div class="stats">
-
-<div class="stat">
-
-<strong>
-10M+
-</strong>
-
-<span>
-TAPSI trips in thesis data
-</span>
-
-</div>
-
-
-<div class="stat">
-
-<strong>
-18
-</strong>
-
-<span>
-Course sections taught
-</span>
-
-</div>
-
-
-<div class="stat">
-
-<strong>
-2
-</strong>
-
-<span>
-Degrees at Sharif
-</span>
-
-</div>
-
-
-<div class="stat">
-
-<strong>
-C2
-</strong>
-
-<span>
-English proficiency
-</span>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     RESEARCH
-====================================================== -->
-
-<section id="research">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Selected work
-</div>
-
-<h2>
-Research
-</h2>
-
-</div>
-
-</div>
-
-
-
+<nav><div class="container nav">
+<a class="brand" href="#top">ROHAM <span>MOUGOOEI</span></a>
+<ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#tests">Tests</a></li><li><a href="#experience">Experience</a></li><li><a href="#teaching">Teaching</a></li>
+<li><a href="#ta-details">TA Details</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="container hero-grid"><div>
+<div class="kicker">Academic Website</div><h1>Roham<br>Mougooei</h1>
+<p class="subtitle">Economics · Management · Quantitative Research</p>
+<p class="lead">Researcher with a background in business administration, economics, and quantitative methods, interested in firms, markets, technology, and strategic decision-making.</p>
+<div class="buttons"><a class="btn btn-primary" href="Roham_Mougooei_CV.pdf" target="_blank">↗ View CV</a><a class="btn btn-light" href="mailto:rohammougoui@gmail.com">✉ Contact</a></div>
+</div><div class="photo-wrap"><img class="photo" src="profile.jpg" alt="Roham Mougooei"><div class="photo-badge">Sharif University of Technology</div></div></div></header>
+
+<section id="about"><div class="container"><div class="section-head"><div><div class="section-kicker">Profile</div><h2>About me</h2></div></div>
+<div class="about-grid"><div class="panel"><p>I am interested in empirical questions concerning firms, markets, technology, and strategy, with an emphasis on rigorous quantitative analysis. My work draws on econometrics, causal inference, machine learning, and computational methods.</p>
+<div class="interests"><span class="pill">Applied Microeconomics</span><span class="pill">Industrial Organization</span><span class="pill">Econometrics</span><span class="pill">Management</span><span class="pill">Machine Learning</span><span class="pill">Reinforcement Learning</span><span class="pill">Algorithmic Pricing</span><span class="pill">Firm Strategy</span></div></div>
+<div class="panel"><div class="mini"><h3>Current research profile</h3><p>My research experience spans international business, algorithmic pricing, venture-backed innovation, zombie-firm detection, data privacy, and transportation markets.</p></div>
+<div class="stats"><div class="stat"><strong>10M+</strong><span>TAPSI trips in thesis data</span></div><div class="stat"><strong>18</strong><span>course sections taught</span></div><div class="stat"><strong>2</strong><span>degrees at Sharif</span></div><div class="stat"><strong>C2</strong><span>English proficiency</span></div></div></div></div></div></section>
+
+<section id="research"><div class="container"><div class="section-head"><div><div class="section-kicker">Selected work</div><h2>Research</h2></div></div>
 <div class="research-grid">
+<div class="card"><div class="card-label">M.Sc. Thesis</div><h3>Substitute or Complement: Ride-Hailing and Metro Transportation in Tehran</h3><p>Exploits the staggered opening of new metro stations as a source of identification and applies staggered difference-in-differences with spatial spillovers to 10M+ TAPSI ride-hailing trips.</p><div class="meta">Adviser · Dr. S. Farshad Fatemi</div></div>
+<div class="card"><div class="card-label">Algorithmic Pricing</div><h3>Algorithmic Pricing and Market Dynamics</h3><p>Built a Q-learning reinforcement-learning model of algorithmic pricing to test whether competing pricing algorithms learn to avoid collusive outcomes.</p><div class="meta">Boston College · Dr. Mehmet Ekmekci</div></div>
+<div class="card"><div class="card-label">International Business</div><h3>CEO Political Ideology and International Business Strategy</h3><p>Developing research questions on CEO political ideology and the international business strategies of multinational firms.</p><div class="meta">University of Essex · Dr. Misagh Tasavori</div></div>
+<div class="card"><div class="card-label">Machine Learning</div><h3>Machine Learning for Zombie Firm Detection</h3><p>Implementing machine-learning methods to detect publicly owned zombie firms using firms' accounts and missing values.</p><div class="meta">Scuola IMT Alti Studi Lucca · Dr. Armando Rungi</div></div>
+<div class="card"><div class="card-label">Innovation</div><h3>COVID-19 and the Innovation Performance of Venture-Backed Firms</h3><p>Studying emergent effects of the pandemic shock on innovation outcomes of venture-capital-funded firms.</p><div class="meta">Sharif University of Technology · Dr. Mohammad Jahanbakht</div></div>
+<div class="card"><div class="card-label">Data & Society</div><h3>Data Privacy, Data Valuation, and Online Self-Identity</h3><p>Meta-analysis of the empirical literature on data privacy, data valuation, and online self-identity.</p><div class="meta">University of Washington · Dr. Natalie Chisam</div></div>
+</div></div></section>
+
+<section id="education"><div class="container"><div class="section-head"><div><div class="section-kicker">Academic background</div><h2>Education</h2></div></div>
+<div class="timeline"><div class="titem"><div class="thead"><h3>M.Sc. in Business Administration</h3><div class="date">Jan. 2023 – Sep. 2026</div></div><div class="org">Sharif University of Technology · Graduate School of Management & Economics</div><p>Tehran, Iran</p></div>
+<div class="titem"><div class="thead"><h3>B.Sc. in Civil Engineering</h3><div class="date">Sep. 2017 – Aug. 2022</div></div><div class="org">Sharif University of Technology</div><p>Tehran, Iran</p></div></div></div></section>
 
-
-<div class="card">
-
-<div class="card-label">
-M.Sc. Thesis
-</div>
-
-<h3>
-Substitute or Complement: Ride-Hailing and Metro
-Transportation in Tehran
-</h3>
-
-<p>
-Exploits the staggered opening of new metro stations
-as a source of identification and applies staggered
-difference-in-differences with spatial spillovers to
-10M+ TAPSI ride-hailing trips.
-</p>
-
-<div class="meta">
-Adviser · Dr. S. Farshad Fatemi
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<div class="card-label">
-Algorithmic Pricing
-</div>
-
-<h3>
-Algorithmic Pricing and Market Dynamics
-</h3>
-
-<p>
-Built a Q-learning reinforcement-learning model of
-algorithmic pricing to test whether competing pricing
-algorithms learn to avoid collusive outcomes.
-</p>
-
-<div class="meta">
-Boston College · Dr. Mehmet Ekmekci
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<div class="card-label">
-International Business
-</div>
-
-<h3>
-CEO Political Ideology and International Business Strategy
-</h3>
-
-<p>
-Developing research questions on CEO political ideology
-and the international business strategies of multinational
-firms.
-</p>
-
-<div class="meta">
-University of Essex · Dr. Misagh Tasavori
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<div class="card-label">
-Machine Learning
-</div>
-
-<h3>
-Machine Learning for Zombie Firm Detection
-</h3>
-
-<p>
-Implementing machine-learning methods to detect publicly
-owned zombie firms using firms' accounts and missing values.
-</p>
-
-<div class="meta">
-Scuola IMT Alti Studi Lucca · Dr. Armando Rungi
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<div class="card-label">
-Innovation
-</div>
-
-<h3>
-COVID-19 and the Innovation Performance of
-Venture-Backed Firms
-</h3>
-
-<p>
-Studying emergent effects of the pandemic shock on
-innovation outcomes of venture-capital-funded firms.
-</p>
-
-<div class="meta">
-Sharif University of Technology · Dr. Mohammad Jahanbakht
-</div>
-
-</div>
-
-
-
-<div class="card">
-
-<div class="card-label">
-Data & Society
-</div>
-
-<h3>
-Data Privacy, Data Valuation, and Online Self-Identity
-</h3>
-
-<p>
-Meta-analysis of the empirical literature on data privacy,
-data valuation, and online self-identity.
-</p>
-
-<div class="meta">
-University of Washington · Dr. Natalie Chisam
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     EDUCATION
-====================================================== -->
-
-<section id="education">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Academic background
-</div>
-
-<h2>
-Education
-</h2>
-
-</div>
-
-</div>
-
-
-
-<div class="timeline">
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-M.Sc. in Business Administration
-</h3>
-
-<div class="date">
-Jan. 2023 – Sep. 2026
-</div>
-
-</div>
-
-<div class="org">
-Sharif University of Technology · Graduate School of Management & Economics
-</div>
-
-<p>
-Tehran, Iran
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-B.Sc. in Civil Engineering
-</h3>
-
-<div class="date">
-Sep. 2017 – Aug. 2022
-</div>
-
-</div>
-
-<div class="org">
-Sharif University of Technology
-</div>
-
-<p>
-Tehran, Iran
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     TEST SCORES
-====================================================== -->
 
 <section id="tests">
-
 <div class="container">
-
-
 <div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Standardized tests
+<div><div class="section-kicker">Standardized tests</div><h2>Test Scores</h2></div>
 </div>
-
-<h2>
-Test Scores
-</h2>
-
-</div>
-
-</div>
-
-
 
 <div class="test-grid">
-
-
-<!-- TOEFL -->
+<div class="test-card">
+<div class="test-top">
+<div>
+<div class="test-name">TOEFL</div>
+<div class="test-score">110 <span>/ 120</span></div>
+</div>
+</div>
+<div class="score-bar"><div class="score-fill" style="width:91.7%"></div></div>
+<div class="test-details">
+<div class="test-detail"><span>Reading</span><strong>6</strong></div>
+<div class="test-detail"><span>Listening</span><strong>6</strong></div>
+<div class="test-detail"><span>Speaking</span><strong>5</strong></div>
+<div class="test-detail"><span>Writing</span><strong>5.5</strong></div>
+</div>
+<div class="test-note">Overall score: 110 / 120 · 5.5</div>
+</div>
 
 <div class="test-card">
-
 <div class="test-top">
-
 <div>
-
-<div class="test-name">
-TOEFL
+<div class="test-name">GRE General Test</div>
+<div class="test-score">327 <span>total</span></div>
 </div>
-
-<div class="test-score">
-110 <span>/ 120</span>
 </div>
-
-</div>
-
-</div>
-
-
-<div class="score-bar">
-
-<div
-class="score-fill"
-style="width: 91.7%;">
-</div>
-
-</div>
-
-
+<div class="score-bar"><div class="score-fill" style="width:94%"></div></div>
 <div class="test-details">
-
-<div class="test-detail">
-
-<span>
-Reading
-</span>
-
-<strong>
-6
-</strong>
-
+<div class="test-detail"><span>Quantitative</span><strong>170 / 170</strong></div>
+<div class="test-detail"><span>Verbal</span><strong>157 / 170</strong></div>
 </div>
-
-
-<div class="test-detail">
-
-<span>
-Listening
-</span>
-
-<strong>
-6
-</strong>
-
+<div class="test-note">Quantitative percentile: 100th · Verbal score: 157</div>
 </div>
-
-
-<div class="test-detail">
-
-<span>
-Speaking
-</span>
-
-<strong>
-5
-</strong>
-
 </div>
-
-
-<div class="test-detail">
-
-<span>
-Writing
-</span>
-
-<strong>
-5.5
-</strong>
-
 </div>
-
-</div>
-
-
-<div class="test-note">
-Overall score: 110 / 120 · 5.5
-</div>
-
-</div>
-
-
-
-<!-- GRE -->
-
-<div class="test-card">
-
-<div class="test-top">
-
-<div>
-
-<div class="test-name">
-GRE General Test
-</div>
-
-<div class="test-score">
-327 <span>total</span>
-</div>
-
-</div>
-
-</div>
-
-
-<div class="score-bar">
-
-<div
-class="score-fill"
-style="width: 94%;">
-</div>
-
-</div>
-
-
-<div class="test-details">
-
-<div class="test-detail">
-
-<span>
-Quantitative
-</span>
-
-<strong>
-170 / 170
-</strong>
-
-</div>
-
-
-<div class="test-detail">
-
-<span>
-Verbal
-</span>
-
-<strong>
-157 / 170
-</strong>
-
-</div>
-
-</div>
-
-
-<div class="test-note">
-Quantitative: 170 · Verbal: 157
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
 </section>
 
-
-
-<!-- ======================================================
-     EXPERIENCE
-====================================================== -->
-
-<section id="experience">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Research & professional
-</div>
-
-<h2>
-Experience
-</h2>
-
-</div>
-
-</div>
-
-
-
+<section id="experience"><div class="container"><div class="section-head"><div><div class="section-kicker">Research & professional</div><h2>Experience</h2></div></div>
 <div class="timeline">
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Assistant to Dr. Misagh Tasavori
-</h3>
-
-<div class="date">
-Aug. 2026 – Present
-</div>
-
-</div>
-
-<div class="org">
-University of Essex, Essex Business School
-</div>
-
-<p>
-Developing research questions on CEO political ideology
-and the international business strategies of multinational firms.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Collaborator with Dr. Armando Rungi
-</h3>
-
-<div class="date">
-Aug. 2026 – Present
-</div>
-
-</div>
-
-<div class="org">
-Scuola IMT Alti Studi Lucca
-</div>
-
-<p>
-Machine-learning extension for detecting publicly owned
-zombie firms.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Assistant to Dr. Mohammad Jahanbakht
-</h3>
-
-<div class="date">
-Nov. 2025 – Present
-</div>
-
-</div>
-
-<div class="org">
-Sharif University of Technology, GSME
-</div>
-
-<p>
-Research on COVID-19 and innovation outcomes of
-venture-capital-funded firms, with Dr. Keyvan Aghasi.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Assistant to Dr. Mehmet Ekmekci
-</h3>
-
-<div class="date">
-May 2025 – Aug. 2025
-</div>
-
-</div>
-
-<div class="org">
-Boston College, Department of Economics
-</div>
-
-<p>
-Built a Q-learning reinforcement-learning model
-of algorithmic pricing.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Assistant to Dr. Natalie Chisam
-</h3>
-
-<div class="date">
-Jun. 2024 – Jun. 2025
-</div>
-
-</div>
-
-<div class="org">
-University of Washington, Foster School of Business
-</div>
-
-<p>
-Meta-analysis of empirical research on data privacy,
-data valuation, and online self-identity.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Research Team Lead
-</h3>
-
-<div class="date">
-Sep. 2024 – Dec. 2024
-</div>
-
-</div>
-
-<div class="org">
-Research Center of the Iranian Parliament,
-with Sharif GSME
-</div>
-
-<p>
-System-dynamics modelling of national electricity
-and gas deficits, including policy scenarios and
-sensitivity analysis.
-</p>
-
-</div>
-
-
-
-<div class="titem">
-
-<div class="thead">
-
-<h3>
-Product Manager & Brand Manager
-</h3>
-
-<div class="date">
-Nov. 2024 – Apr. 2025
-</div>
-
-</div>
-
-<div class="org">
-Kalleh · Ice-Cream Business Unit
-</div>
-
-<p>
-Managed branding and product-development strategy
-for the ice-cream category.
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     TEACHING
-====================================================== -->
-
-<section id="teaching">
-
+<div class="titem"><div class="thead"><h3>Research Assistant to Dr. Misagh Tasavori</h3><div class="date">Aug. 2026 – Present</div></div><div class="org">University of Essex, Essex Business School</div><p>Developing research questions on CEO political ideology and the international business strategies of multinational firms.</p></div>
+<div class="titem"><div class="thead"><h3>Research Collaborator with Dr. Armando Rungi</h3><div class="date">Aug. 2026 – Present</div></div><div class="org">Scuola IMT Alti Studi Lucca</div><p>Machine-learning extension for detecting publicly owned zombie firms.</p></div>
+<div class="titem"><div class="thead"><h3>Research Assistant to Dr. Mohammad Jahanbakht</h3><div class="date">Nov. 2025 – Present</div></div><div class="org">Sharif University of Technology, GSME</div><p>Research on COVID-19 and innovation outcomes of venture-capital-funded firms, with Dr. Keyvan Aghasi.</p></div>
+<div class="titem"><div class="thead"><h3>Research Assistant to Dr. Mehmet Ekmekci</h3><div class="date">May 2025 – Aug. 2025</div></div><div class="org">Boston College, Department of Economics</div><p>Built a Q-learning reinforcement-learning model of algorithmic pricing.</p></div>
+<div class="titem"><div class="thead"><h3>Research Assistant to Dr. Natalie Chisam</h3><div class="date">Jun. 2024 – Jun. 2025</div></div><div class="org">University of Washington, Foster School of Business</div><p>Meta-analysis of empirical research on data privacy, data valuation, and online self-identity.</p></div>
+<div class="titem"><div class="thead"><h3>Research Team Lead</h3><div class="date">Sep. 2024 – Dec. 2024</div></div><div class="org">Research Center of the Iranian Parliament, with Sharif GSME</div><p>System-dynamics modelling of national electricity and gas deficits, including policy scenarios and sensitivity analysis.</p></div>
+<div class="titem"><div class="thead"><h3>Product Manager & Brand Manager</h3><div class="date">Nov. 2024 – Apr. 2025</div></div><div class="org">Kalleh · Ice-Cream Business Unit</div><p>Managed branding and product-development strategy for the ice-cream category.</p></div>
+</div></div></section>
+
+<section id="teaching"><div class="container"><div class="section-head"><div><div class="section-kicker">Teaching</div><h2>Teaching experience</h2></div></div>
+<div class="panel"><p><strong>Teaching assistant for 18 course sections</strong> at Sharif University of Technology, Graduate School of Management & Economics.</p>
+<div class="two" style="margin-top:24px"><div class="mini"><h3>Ph.D. level</h3><p>Computational Economics · Quantitative Research Methods</p></div><div class="mini"><h3>Graduate level</h3><p>Marketing Research · Business Analytics · Quantitative Analysis in Management · Management Economics · Operations Management · Managerial Decision Making · Corporate Finance · Entrepreneurship</p></div></div>
+<div class="two" style="margin-top:24px"><div class="mini"><h3>Undergraduate level</h3><p>Game Theory · Principles of Economics · Econometrics</p></div><div class="mini"><h3>Additional</h3><p>Instructor, Game Theory Workshop, Sharif University of Technology, Feb. 2025.</p></div></div></div></div></section>
+
+
+<section id="ta-details">
 <div class="container">
 
 <div class="section-head">
-
 <div>
-
-<div class="section-kicker">
-Teaching
+<div class="section-kicker">Teaching portfolio</div>
+<h2>Teaching Assistantships</h2>
+</div>
 </div>
 
-<h2>
-Teaching Experience
-</h2>
-
-</div>
-
-</div>
-
-
-
-<div class="panel">
-
-<p>
-
-<strong>
-Teaching assistant for 18 course sections
-</strong>
-
-at Sharif University of Technology,
-Graduate School of Management & Economics.
-
+<p class="ta-intro">
+Beyond my general teaching experience, I have served as a TA or Head TA
+across Ph.D., graduate, and undergraduate courses. The entries below are
+collapsed by default so visitors can explore the details without turning
+the main page into a long teaching transcript.
 </p>
 
+<div class="ta-summary">
+<div class="ta-stat"><strong>18+</strong><span>Course sections</span></div>
+<div class="ta-stat"><strong>3</strong><span>Academic levels</span></div>
+<div class="ta-stat"><strong>Head TA</strong><span>Across multiple courses</span></div>
+</div>
 
+<div class="ta-group">
+<div class="ta-group-title"><h3>Ph.D. Level</h3><span>Click a course to expand</span></div>
 
-<div class="two" style="margin-top:24px;">
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Computational Economics | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. S. A. Madanizadeh</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA during this particular semester. Following the instructor's unexpected appointment as Iran's Minister of Economic Affairs and Finance, the other TA and I became fully responsible for managing and delivering the course.</p>
+<p>At the beginning of the semester, I organized and conducted a Python workshop. I subsequently conducted TA sessions throughout the course.</p>
+<p>Following the professor's appointment, we took over the course's academic responsibilities entirely. Together, we designed the midterm and final examinations, graded both exams, supervised the semester projects, and ultimately finalized the course grades for every student.</p>
+<p>This unexpected experience was probably the most educational part of my journey as a TA. We had to assume the professor's responsibilities almost entirely, which gave me an invaluable opportunity to experience the kind of academic role I aspire to pursue after completing my PhD. It was, in many ways, a glimpse into my future career as a professor.</p>
+<span class="ta-class">Class size: Approximately 10–15 PhD students</span>
+</div>
+</details>
 
-<div class="mini">
-
-<h3>
-Ph.D. Level
-</h3>
-
-<p>
-Computational Economics · Quantitative Research Methods
-</p>
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Quantitative Research Methods | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. Jahanbakht</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA for this PhD-level course. One of my main responsibilities was preparing and delivering a special four-hour session on Advanced Econometrics for the students. I also contributed to grading homework assignments.</p>
+<span class="ta-class">Class size: Approximately 0–5 PhD students</span>
+</div>
+</details>
 
 </div>
 
+<div class="ta-group">
+<div class="ta-group-title"><h3>Graduate Level</h3><span>Click a course to expand</span></div>
 
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Marketing Research | Fall 2024, Fall 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. S. Aslani</div>
+</div>
+</summary>
+<div class="ta-content">
+<p><strong>Fall 2024:</strong> I served as one of the course TAs, taking responsibility for designing and grading two assignments. I also conducted TA sessions to support students throughout the course.</p>
+<p><strong>Fall 2025:</strong> I served as the Head TA, managing another TA who worked as my assistant. I designed and graded five homework assignments and also helped the instructor grade the midterm and final examinations.</p>
+<span class="ta-class">Class size: Approximately 30–40 students (Fall 2024); 40–50 students (Fall 2025)</span>
+</div>
+</details>
 
-<div class="mini">
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Business Analytics | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. S. Aslani</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA, coordinating the other TAs in the course. I designed two homework assignments focused primarily on Machine Learning methods, conducted TA sessions to help students work through the assignments, and graded their submissions.</p>
+<span class="ta-class">Class size: Approximately 20–30 graduate students</span>
+</div>
+</details>
 
-<h3>
-Graduate Level
-</h3>
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Quantitative Analysis in Management | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. Jahanbakht</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as one of the course TAs, designing and grading four assignments. I also conducted TA sessions to help students understand the course materials and work through challenging topics.</p>
+<span class="ta-class">Class size: Approximately 30–40 graduate students</span>
+</div>
+</details>
 
-<p>
-Marketing Research · Business Analytics · Quantitative
-Analysis in Management · Management Economics ·
-Operations Management · Managerial Decision Making ·
-Corporate Finance · Entrepreneurship
-</p>
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Management Economics | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. S. F. Fatemi</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA, coordinating the other course TAs. I designed two assignments and collaborated with the TA team to develop the midterm and final examinations. I also participated in grading both examinations.</p>
+<span class="ta-class">Class size: Approximately 50–60 graduate students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Operations Management | Fall 2024, Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. T. Isaai</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA in both semesters, managing a team of four other TAs. I assisted the professor in revising the course syllabus, updating its content, and refining the grading policy. I also collaborated with the TA team to design homework assignments.</p>
+<p>In addition, I independently designed and graded both the midterm and final examinations in each semester.</p>
+<span class="ta-class">Class size: Approximately 30–40 graduate students per semester</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Managerial Decision Making | Fall 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. T. Isaai</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I helped the professor update the course syllabus by incorporating recent developments and materials from the field. I designed and graded all homework assignments.</p>
+<p>I also served as the Head TA, taking responsibility for guiding students through their final projects and grading their submissions.</p>
+<span class="ta-class">Class size: Approximately 10–15 graduate students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Corporate Finance | Spring 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. Hajjizadeh Saffar</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as one of the course TAs. I independently designed one of the homework assignments and was responsible for grading its submissions. I also contributed to grading both the midterm and final examinations.</p>
+<span class="ta-class">Class size: Approximately 30–40 graduate students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Corporate Finance | Spring 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. Eslami Bidgoli</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as one of the course TAs. I independently designed one of the homework assignments and was responsible for grading its submissions. I also contributed to grading both the midterm and final examinations.</p>
+<span class="ta-class">Class size: Approximately 30–40 graduate students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Management Economics | Spring 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. Khanmirzaei</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA, leading a team of four other TAs. I helped the instructor develop course materials and collaborated with the professor on examination design. I also led the assignment-design process and supervised the other TAs' grading of homework submissions.</p>
+<p>Additionally, I organized and conducted a special preparatory session to help students prepare for their examinations.</p>
+<span class="ta-class">Class size: Approximately 50–60 graduate students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Entrepreneurship | Fall 2023</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. M. Nayebi</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA, managing another TA who worked as my assistant. I helped the instructor develop course materials, designed and graded assignments, and took full responsibility for designing and grading both midterm examinations and the final exam.</p>
+<p>I also led the course project, guiding students through its different stages. Beyond the academic responsibilities, I assisted the professor in organizing and coordinating seminars by inviting some of Iran's most prominent entrepreneurs.</p>
+<span class="ta-class">Class size: Approximately 20–25 students</span>
+</div>
+</details>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Management Economics | Fall 2023</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. A. Mahmoudzadeh</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as one of the course TAs, conducting TA sessions and designing and grading four assignments. I also helped the instructor develop the midterm and final examination questions and contributed to grading both exams.</p>
+<p>Beyond these responsibilities, I was in charge of guiding students through the semester project. I also organized and conducted a one-day workshop introducing MBA students to recent developments and advancements in Management Economics.</p>
+<span class="ta-class">Class size: Approximately 50–60 graduate students</span>
+</div>
+</details>
 
 </div>
 
+<div class="ta-group">
+<div class="ta-group-title"><h3>Undergraduate Level</h3><span>Click a course to expand</span></div>
+
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Game Theory | Spring 2025</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. M. H. Rahmati</div>
 </div>
+</summary>
+<div class="ta-content">
+<p>I served as the Head TA, coordinating a team of three other TAs. In addition to managing the TA team, I conducted TA sessions and graded two assignments.</p>
+<span class="ta-class">Class size: Approximately 40–50 undergraduate students</span>
+</div>
+</details>
 
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Principles of Economics | Fall 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. S. A. Madanizadeh</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I worked with Prof. Madanizadeh, who currently serves as Iran's Minister of Economic Affairs and Finance, as one of the course TAs. I conducted weekly TA sessions, designed several assignments, and graded student submissions. I also helped the professor develop examination questions and contributed to grading the exams.</p>
+<span class="ta-class">Class size: Approximately 140–160 undergraduate students</span>
+</div>
+</details>
 
-
-<div class="two" style="margin-top:24px;">
-
-<div class="mini">
-
-<h3>
-Undergraduate Level
-</h3>
-
-<p>
-Game Theory · Principles of Economics · Econometrics
-</p>
+<details class="ta-item">
+<summary>
+<div>
+<div class="ta-course">Econometrics | Fall 2024</div>
+<div class="ta-meta"><strong>Instructor:</strong> Dr. N. Amanzadeh</div>
+</div>
+</summary>
+<div class="ta-content">
+<p>I served as one of the TAs for this elective undergraduate course, supporting students throughout the semester by conducting weekly TA sessions and holding a dedicated Stata workshop. I designed three assignments and graded student submissions. I also contributed to designing the midterm and final examination questions and helped the instructor grade students' responses.</p>
+<span class="ta-class">Class size: Approximately 40–50 undergraduate students</span>
+</div>
+</details>
 
 </div>
-
-
-
-<div class="mini">
-
-<h3>
-Additional
-</h3>
-
-<p>
-Instructor, Game Theory Workshop,
-Sharif University of Technology, Feb. 2025.
-</p>
-
 </div>
-
-</div>
-
-</div>
-
-</div>
-
 </section>
 
+<section id="skills"><div class="container"><div class="section-head"><div><div class="section-kicker">Methods & tools</div><h2>Technical skills</h2></div></div>
+<div class="skillgrid"><div class="skill"><h3>Programming</h3><p>Python · R · Stata · MATLAB · LaTeX</p></div><div class="skill"><h3>Computing</h3><p>High-performance computing (HPC) · Large-scale panel data management</p></div><div class="skill"><h3>Modelling</h3><p>Vensim · System dynamics · Excel · MS Office</p></div></div></div></section>
 
+<section id="contact"><div class="container"><div class="section-head"><div><div class="section-kicker">Get in touch</div><h2>Contact</h2></div></div>
+<div class="panel"><div class="two"><div class="mini"><h3>Academic affiliation</h3><p>Graduate School of Management & Economics<br>Sharif University of Technology<br>Tehran, Iran</p></div><div class="mini"><h3>Email</h3><p><a href="mailto:rohammougoui@gmail.com">rohammougoui@gmail.com</a><br><a href="mailto:roham_mougooei@gsme.sharif.edu">roham_mougooei@gsme.sharif.edu</a></p></div></div>
+<div class="buttons"><a class="btn btn-primary" href="Roham_Mougooei_CV.pdf" target="_blank">↗ Open CV</a><a class="btn btn-light" href="mailto:rohammougoui@gmail.com">✉ Email Roham</a></div></div></div></section>
 
-<!-- ======================================================
-     SKILLS
-====================================================== -->
-
-<section id="skills">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Methods & tools
-</div>
-
-<h2>
-Technical Skills
-</h2>
-
-</div>
-
-</div>
-
-
-
-<div class="skillgrid">
-
-
-<div class="skill">
-
-<h3>
-Programming
-</h3>
-
-<p>
-Python · R · Stata · MATLAB · LaTeX
-</p>
-
-</div>
-
-
-
-<div class="skill">
-
-<h3>
-Computing
-</h3>
-
-<p>
-High-performance computing (HPC) ·
-Large-scale panel data management
-</p>
-
-</div>
-
-
-
-<div class="skill">
-
-<h3>
-Modelling
-</h3>
-
-<p>
-Vensim · System dynamics · Excel · MS Office
-</p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     CONTACT
-====================================================== -->
-
-<section id="contact">
-
-<div class="container">
-
-<div class="section-head">
-
-<div>
-
-<div class="section-kicker">
-Get in touch
-</div>
-
-<h2>
-Contact
-</h2>
-
-</div>
-
-</div>
-
-
-
-<div class="panel">
-
-<div class="two">
-
-
-<div class="mini">
-
-<h3>
-Academic Affiliation
-</h3>
-
-<p>
-
-Graduate School of Management & Economics<br>
-
-Sharif University of Technology<br>
-
-Tehran, Iran
-
-</p>
-
-</div>
-
-
-
-<div class="mini">
-
-<h3>
-Email
-</h3>
-
-<p>
-
-<a href="mailto:rohammougoui@gmail.com">
-rohammougoui@gmail.com
-</a>
-
-<br>
-
-<a href="mailto:roham_mougooei@gsme.sharif.edu">
-roham_mougooei@gsme.sharif.edu
-</a>
-
-</p>
-
-</div>
-
-</div>
-
-
-
-<div class="buttons">
-
-<a class="btn btn-primary"
-href="Roham_Mougooei_CV.pdf"
-target="_blank">
-
-↗ Open CV
-
-</a>
-
-
-<a class="btn btn-light"
-href="mailto:rohammougoui@gmail.com">
-
-✉ Email Roham
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-
-<!-- ======================================================
-     FOOTER
-====================================================== -->
-
-<footer>
-
-<div class="container foot">
-
-<div>
-© 2026 Roham Mougooei
-</div>
-
-<div>
-Last updated November 2026
-</div>
-
-</div>
-
-</footer>
-
-
+<footer><div class="container foot"><div>© 2026 Roham Mougooei</div><div>Last updated November 18, 2026</div></div></footer>
 </body>
 </html>
