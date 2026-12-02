@@ -74,8 +74,7 @@ border-radius:50%;right:-65px;top:-65px}
 .test-note{margin-top:15px;font-size:.77rem;color:#b9c8d7}
 @media(max-width:850px){.test-grid{grid-template-columns:1fr}}
 
-
-/* Detailed TA portfolio */
+/* TA portfolio (now inside Teaching) */
 .ta-intro{max-width:850px;color:#5b6979;margin-bottom:28px}
 .ta-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
 .ta-stat{background:linear-gradient(145deg,#102a43,#173f60);color:white;border-radius:14px;padding:20px}
@@ -100,13 +99,20 @@ border-radius:50%;right:-65px;top:-65px}
 .ta-class{display:inline-block;margin-top:15px;padding:6px 10px;border-radius:7px;background:#f1f5f9;color:#526174;font-size:.74rem;font-weight:700}
 @media(max-width:700px){.ta-summary{grid-template-columns:1fr}.ta-item summary{padding:16px}.ta-content{padding:0 16px 18px}}
 
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:10px}
+.contact-card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 8px 28px rgba(16,42,67,.05);transition:.18s}
+.contact-card:hover{border-color:#c8d9e8;box-shadow:var(--shadow)}
+.contact-card .cc-label{font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);margin-bottom:8px}
+.contact-card .cc-value{color:var(--navy);font-weight:700;font-size:1.02rem;word-break:break-word}
+.contact-card .cc-value a{color:var(--blue)}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav><div class="container nav">
 <a class="brand" href="#top">ROHAM <span>MOUGOOEI</span></a>
-<ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#tests">Tests</a></li><li><a href="#jobs">Job Experiences</a></li><li><a href="#teaching">Teaching</a></li>
-<li><a href="#ta-details">TA Details</a></li><li><a href="#contact">Contact</a></li></ul>
+<ul class="navlinks"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#education">Education</a></li><li><a href="#tests">Tests</a></li><li><a href="#jobs">Job Experiences</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="container hero-grid"><div>
@@ -137,13 +143,11 @@ border-radius:50%;right:-65px;top:-65px}
 <div class="timeline"><div class="titem"><div class="thead"><h3>M.Sc. in Business Administration</h3><div class="date">Jan. 2023 – Sep. 2026</div></div><div class="org">Sharif University of Technology · Graduate School of Management & Economics</div><p>Tehran, Iran</p></div>
 <div class="titem"><div class="thead"><h3>B.Sc. in Civil Engineering</h3><div class="date">Sep. 2017 – Aug. 2022</div></div><div class="org">Sharif University of Technology</div><p>Tehran, Iran</p></div></div></div></section>
 
-
 <section id="tests">
 <div class="container">
 <div class="section-head">
 <div><div class="section-kicker">Standardized tests</div><h2>Test Scores</h2></div>
 </div>
-
 <div class="test-grid">
 <div class="test-card">
 <div class="test-top">
@@ -161,7 +165,6 @@ border-radius:50%;right:-65px;top:-65px}
 </div>
 <div class="test-note">Overall score: 110 / 120 · 5.5</div>
 </div>
-
 <div class="test-card">
 <div class="test-top">
 <div>
@@ -187,28 +190,14 @@ border-radius:50%;right:-65px;top:-65px}
 <div class="titem"><div class="thead"><h3>Mathematics Teacher & Educational Consultant</h3><div class="date">Prior experience</div></div><div class="org">Details available on my <a href="https://rohammougooei.github.io/" target="_blank">personal page</a></div><p>Teaching and educational consulting experience, alongside earlier business-analyst roles.</p></div>
 </div></div></section>
 
-<section id="teaching"><div class="container"><div class="section-head"><div><div class="section-kicker">Teaching</div><h2>Teaching experience</h2></div></div>
-<div class="panel"><p><strong>Teaching assistant for 18 course sections</strong> at Sharif University of Technology, Graduate School of Management & Economics.</p>
+<section id="teaching"><div class="container">
+<div class="section-head"><div><div class="section-kicker">Teaching</div><h2>Teaching Experience</h2></div></div>
+
+<div class="panel" style="margin-bottom:34px"><p><strong>Teaching assistant for 18 course sections</strong> at Sharif University of Technology, Graduate School of Management & Economics — across Ph.D., graduate, and undergraduate levels.</p>
 <div class="two" style="margin-top:24px"><div class="mini"><h3>Ph.D. level</h3><p>Computational Economics · Quantitative Research Methods</p></div><div class="mini"><h3>Graduate level</h3><p>Marketing Research · Business Analytics · Quantitative Analysis in Management · Management Economics · Operations Management · Managerial Decision Making · Corporate Finance · Entrepreneurship</p></div></div>
-<div class="two" style="margin-top:24px"><div class="mini"><h3>Undergraduate level</h3><p>Game Theory · Principles of Economics · Econometrics</p></div><div class="mini"><h3>Additional</h3><p>Instructor, Game Theory Workshop, Sharif University of Technology, Feb. 2025.</p></div></div></div></div></section>
+<div class="two" style="margin-top:24px"><div class="mini"><h3>Undergraduate level</h3><p>Game Theory · Principles of Economics · Econometrics</p></div><div class="mini"><h3>Additional</h3><p>Instructor, Game Theory Workshop, Sharif University of Technology, Feb. 2025.</p></div></div></div>
 
-
-<section id="ta-details">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-kicker">Teaching portfolio</div>
-<h2>Teaching Assistantships</h2>
-</div>
-</div>
-
-<p class="ta-intro">
-Beyond my general teaching experience, I have served as a TA or Head TA
-across Ph.D., graduate, and undergraduate courses. The entries below are
-collapsed by default so visitors can explore the details without turning
-the main page into a long teaching transcript.
-</p>
+<p class="ta-intro">The entries below are collapsed by default so visitors can explore the details without turning the main page into a long teaching transcript.</p>
 
 <div class="ta-summary">
 <div class="ta-stat"><strong>18+</strong><span>Course sections</span></div>
@@ -247,7 +236,6 @@ the main page into a long teaching transcript.
 <span class="ta-class">Class size: Approximately 0–5 PhD students</span>
 </div>
 </details>
-
 </div>
 
 <div class="ta-group">
@@ -329,19 +317,4 @@ the main page into a long teaching transcript.
 </summary>
 <div class="ta-content">
 <p>I helped the professor update the course syllabus by incorporating recent developments and materials from the field. I designed and graded all homework assignments.</p>
-<p>I also served as the Head TA, taking responsibility for guiding students through their final projects and grading their submissions.</p>
-<span class="ta-class">Class size: Approximately 10–15 graduate students</span>
-</div>
-</details>
-
-<details class="ta-item">
-<summary>
-<div>
-<div class="ta-course">Corporate Finance | Spring 2024</div>
-<div class="ta-meta"><strong>Instructor:</strong> <a href="mailto:hajjizadeh@sharif.edu">Dr. Hajjizadeh Saffar</a></div>
-</div>
-</summary>
-<div class="ta-content">
-<p>I served as one of the course TAs. I independently designed one of the homework assignments and was responsible for grading its submissions. I also contributed to grading both the midterm and final examinations.</p>
-<span class="ta-class">Class size: Approximately 30–40 graduate students</span>
-</div
+<p>I also served as the Head TA, taking responsibility for guiding students through their final projects and grading their submissions
